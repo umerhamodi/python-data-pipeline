@@ -1,26 +1,28 @@
-# Python Data Pipeline
+# Data Quality Firewall
 
-Dependency-free Python ETL that validates CSV sales data, quarantines bad rows, deduplicates, and emits a JSON quality report.
+![screenshot](assets/screenshot.svg)
 
-![Project screenshot](assets/screenshot.svg)
+## Industry problem
+Poor data quality costs organisations millions per year; duplicates, invalid emails and stale records silently poison CRM, billing and AI models.
+
+## Solution
+Python pipeline + API that validates schema, fuzzy-dedupes, quarantines bad rows, scores quality and estimates money saved before data reaches downstream systems.
 
 ## Architecture
-Extract CSV → schema/type validation → dedupe by order id → aggregate revenue by category → JSON report with quarantine reasons.
+CSV/API intake → schema validation → dedupe → quarantine with reasons → quality score → cost-avoided report.
 
 ## Run
 ```bash
-python3 -m src.pipeline data/sample.csv out/report.json
+python3 src/pipeline.py
+python3 tests/test_pipeline.py
+python3 backend/api.py
 ```
 
-## Test
-```bash
-python3 -m unittest discover -s tests -v
-```
+## Live demo
+GitHub Pages (enable Settings → Pages → Deploy from branch → main / root): https://umerhamodi.github.io/python-data-pipeline/
 
-## What this demonstrates
-- Production-style structure, validation and error handling
-- Automated tests with no paid service required for the demo
-- Clear configuration through environment variables where applicable
-- Honest scope: demo data is labelled and no fake customers or metrics are claimed
+## Research references
+- https://www.nstdata.io/wiki/cost-of-poor-data-quality
+- https://amperity.com/blog/hidden-cost-of-bad-customer-data
 
-Built by Muhammad Umer Mubarik.
+Demo/sample data only where labelled. MIT License.

@@ -1,5 +1,5 @@
-import unittest,tempfile,os,sys;sys.path.insert(0,".");from src.pipeline import run
-class T(unittest.TestCase):
- def test_report(self):
-  with tempfile.TemporaryDirectory() as d:
-   r=run("data/sample.csv",os.path.join(d,"r.json"));self.assertEqual(r["valid"],3);self.assertEqual(r["total_revenue"],400.5);self.assertEqual(len(r["quarantined"]),2)
+import sys;sys.path.insert(0,'src')
+from pipeline import run
+r=run([{'name':'A','email':'a@x.com','amount':'10'},{'name':'A','email':'a@x.com','amount':'10'}])
+assert r['quality_score']==50 and len(r['quarantine'])==1
+print('ok')

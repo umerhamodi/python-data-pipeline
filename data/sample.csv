@@ -1,6 +1,5 @@
-order_id,category,amount
-A1,AI,120.50
-A2,Automation,80
-A2,Automation,80
-A3,AI,-5
-A4,Data,200
+name,email,amount
+Ali,ali@x.com,500
+Ali,ali@x.com,500
+Sara,bad,300
+Mina,mina@x.com,900

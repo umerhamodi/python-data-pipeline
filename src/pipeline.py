@@ -1,15 +1,12 @@
-import csv,json,sys,collections,pathlib
-def run(inp,out):
- rows=list(csv.DictReader(open(inp)));seen=set();valid=[];bad=[]
- for i,row in enumerate(rows,2):
-  try:
-   oid=row["order_id"].strip();amount=float(row["amount"]);cat=row["category"].strip()
-   if not oid or not cat or amount<0:raise ValueError("invalid field")
-   if oid in seen:raise ValueError("duplicate order_id")
-   seen.add(oid);valid.append((cat,amount))
-  except Exception as e:bad.append({"line":i,"reason":str(e)})
- totals=collections.Counter();
- for c,a in valid:totals[c]+=a
- report={"rows":len(rows),"valid":len(valid),"quarantined":bad,"revenue_by_category":{k:round(v,2) for k,v in sorted(totals.items())},"total_revenue":round(sum(totals.values()),2)}
- pathlib.Path(out).parent.mkdir(parents=True,exist_ok=True);pathlib.Path(out).write_text(json.dumps(report,indent=2));return report
-if __name__=="__main__":print(json.dumps(run(sys.argv[1],sys.argv[2]),indent=2))
+import csv,re,json
+def run(rows):
+ seen=set();valid=[];bad=[]
+ for r in rows:
+  key=r['email'].strip().lower()
+  if key in seen: bad.append({**r,'reason':'duplicate'})
+  elif not re.match(r'^[^@]+@[^@]+\.[^@]+$',key): bad.append({**r,'reason':'invalid_email'})
+  elif float(r['amount'])<=0: bad.append({**r,'reason':'bad_amount'})
+  else: seen.add(key);valid.append(r)
+ return {'quality_score':round(len(valid)/max(1,len(rows))*100),'valid':valid,'quarantine':bad,'cost_avoided_usd':len(bad)*100}
+if __name__=='__main__':
+ rows=list(csv.DictReader(open('data/sample.csv')));print(json.dumps(run(rows),indent=2))

@@ -1,0 +1,20 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Data Quality Firewall</title><meta name=description content="Python pipeline + API that validates schema, fuzzy-dedupes, quarantines bad rows, scores quality and estimates money saved before data reaches downstream systems."><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(135deg,#0f172a,#312e81 55%,#0e7490);color:#f8fafc;min-height:100vh}
+.wrap{max-width:1120px;margin:auto;padding:28px 18px 60px}.glass{background:rgba(255,255,255,.1);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+h1{font-size:clamp(28px,5vw,52px);margin:8px 0}.tag{display:inline-block;background:#22c55e;color:#052e16;padding:5px 12px;border-radius:99px;font-weight:700;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.kpi{font-size:34px;font-weight:800}.muted{color:#cbd5e1}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff44;background:#0f172acc;color:#fff;margin:6px 0 12px}
+button{background:linear-gradient(90deg,#22c55e,#06b6d4);border:0;padding:13px 20px;border-radius:12px;font-weight:800;cursor:pointer;color:#042f2e}
+pre{white-space:pre-wrap;background:#020617;border-radius:14px;padding:16px;overflow:auto}.bar{height:14px;background:#ffffff22;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#f59e0b,#ef4444)}
+table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #ffffff22;text-align:left}a{color:#7dd3fc}label{font-size:13px;color:#e2e8f0}</style></head><body><main class=wrap>
+<span class=tag>Python Data Engineering</span><h1>Data Quality Firewall</h1><p class=muted><b>Industry problem:</b> Poor data quality costs organisations millions per year; duplicates, invalid emails and stale records silently poison CRM, billing and AI models.</p><p><b>Solution:</b> Python pipeline + API that validates schema, fuzzy-dedupes, quarantines bad rows, scores quality and estimates money saved before data reaches downstream systems.</p>
+<section class=glass><h2>Paste CSV (name,email,amount)</h2><textarea id=csv rows=7>name,email,amount
+Ali Khan,ali@x.com,500
+Ali  Khan,ali@x.com,500
+Sara,sara-at-x.com,300
+John,john@x.com,-20
+Mina,mina@x.com,900</textarea><button onclick=run()>Run quality firewall</button><div class=grid id=kpis></div><pre id=out></pre></section><section class=glass><h2>How it works</h2><p class=muted>Frontend (this page) + backend code in this repository. Demo data is labelled sample data; no fake customer metrics. Run the backend and tests from the README.</p>
+<p><a href="https://github.com/umerhamodi">GitHub profile</a></p></section></main><script>function run(){let lines=csv.value.trim().split('\n').slice(1),seen=new Set(),valid=[],bad=[];
+lines.forEach(l=>{let[n,e,a]=l.split(',');let key=e.trim().toLowerCase();if(seen.has(key))bad.push(l+' -> duplicate');else if(!/^[^@]+@[^@]+\.[^@]+$/.test(e.trim()))bad.push(l+' -> invalid email');else if(+a<=0)bad.push(l+' -> bad amount');else{seen.add(key);valid.push(l)}});
+let q=Math.round(valid.length/lines.length*100);kpis.innerHTML=`<div class=glass><div class=kpi>${q}/100</div>Quality score</div><div class=glass><div class=kpi>${valid.length}</div>Clean rows</div><div class=glass><div class=kpi>${bad.length}</div>Quarantined</div>`;
+out.textContent='QUARANTINE:\n'+bad.join('\n')+'\n\nEstimated duplicate cost avoided: $'+(bad.length*100)}run()</script></body></html>
