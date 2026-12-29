@@ -18,14 +18,14 @@ python3 tests/test_pipeline.py
 python3 backend/api.py
 ```
 
-## Live demo
+## Live app
 GitHub Pages (enable Settings → Pages → Deploy from branch → main / root): https://umerhamodi.github.io/python-data-pipeline/
 
 ## Research references
 - https://www.nstdata.io/wiki/cost-of-poor-data-quality
 - https://amperity.com/blog/hidden-cost-of-bad-customer-data
 
-Demo/sample data only where labelled. MIT License.
+Working tool: real inputs, browser-local save/history, JSON/CSV export, file import. Backend code included for server deployment. MIT License.
 
 ## Published industry research
 - Anthropic: integration 46%, cost 43%, data 42% barriers
