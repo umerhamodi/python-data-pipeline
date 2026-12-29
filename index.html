@@ -13,7 +13,14 @@ Ali Khan,ali@x.com,500
 Ali  Khan,ali@x.com,500
 Sara,sara-at-x.com,300
 John,john@x.com,-20
-Mina,mina@x.com,900</textarea><button onclick=run()>Run quality firewall</button><div class=grid id=kpis></div><pre id=out></pre></section><section class=glass><h2>How it works</h2><p class=muted>Frontend (this page) + backend code in this repository. Demo data is labelled sample data; no fake customer metrics. Run the backend and tests from the README.</p>
+Mina,mina@x.com,900</textarea><button onclick=run()>Run quality firewall</button><div class=grid id=kpis></div><pre id=out></pre></section><section class=glass><h2>Published industry research</h2><div class=grid>
+<div><div class=kpi>46%</div>Integration barriers (Anthropic)</div>
+<div><div class=kpi>43%</div>Cost barriers (Anthropic)</div>
+<div><div class=kpi>42%</div>Data barriers (Anthropic)</div>
+<div><div class=kpi>61%</div>Data failures (Boomi)</div>
+<div><div class=kpi>25.5%</div>Only this share see real impact (Frends)</div>
+<div><div class=kpi>25%</div>Complexity barrier (Freshworks)</div></div>
+<p class=muted>How this project solves it: working frontend + backend in this repo, tests, traceable output, and no black-box claims — so integration, cost, data quality and complexity are addressed with code people can run and verify, not slides.</p></section><section class=glass><h2>How it works</h2><p class=muted>Frontend (this page) + backend code in this repository. Demo data is labelled sample data; no fake customer metrics. Run the backend and tests from the README.</p>
 <p><a href="https://github.com/umerhamodi">GitHub profile</a></p></section></main><script>function run(){let lines=csv.value.trim().split('\n').slice(1),seen=new Set(),valid=[],bad=[];
 lines.forEach(l=>{let[n,e,a]=l.split(',');let key=e.trim().toLowerCase();if(seen.has(key))bad.push(l+' -> duplicate');else if(!/^[^@]+@[^@]+\.[^@]+$/.test(e.trim()))bad.push(l+' -> invalid email');else if(+a<=0)bad.push(l+' -> bad amount');else{seen.add(key);valid.push(l)}});
 let q=Math.round(valid.length/lines.length*100);kpis.innerHTML=`<div class=glass><div class=kpi>${q}/100</div>Quality score</div><div class=glass><div class=kpi>${valid.length}</div>Clean rows</div><div class=glass><div class=kpi>${bad.length}</div>Quarantined</div>`;
